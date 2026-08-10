@@ -1,1 +1,203 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mr. Pablunt · The Blunt Tapes</title>
+<meta name="description" content="Hip-hop underground desde Cuernavaca. Mr. Pablunt · Skip a Skill · The Blunt Tapes."/>
+<meta name="theme-color" content="#0a0a0a"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--card:#161616;--border:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#e85d04;--accent2:#f48c06;--accent-dim:rgba(232,93,4,.15)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:rgba(10,10,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+nav.scrolled{border-bottom-color:var(--border)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem}.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted)}.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;font-size:.875rem;font-weight:600;border-radius:999px;border:none;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:var(--muted);background:var(--card)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 1.5rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(232,93,4,.18),transparent)}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.badge{display:inline-flex;padding:.35rem .85rem;background:var(--accent-dim);border:1px solid rgba(232,93,4,.35);border-radius:999px;font-size:.75rem;font-weight:600;color:var(--accent2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.25rem}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,8vw,4.25rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+.social-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.social-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:.2s}
+.social-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+section{padding:4.5rem 1.5rem}.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,4vw,2.35rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.section-desc{color:var(--muted);max-width:540px;margin-bottom:2rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;transition:.25s;position:relative;overflow:hidden}
+.project-card:hover{border-color:rgba(232,93,4,.4);transform:translateY(-3px)}
+.project-icon{width:40px;height:40px;border-radius:10px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+.project-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.45rem}
+.project-card p{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.68rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:var(--bg2);border:1px solid var(--border);color:var(--muted)}
+.yt-player{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:.75rem;margin-bottom:1.5rem}
+.yt-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block}
+.embed-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:800px){.embed-grid{grid-template-columns:1fr}}
+.embed-box{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:.75rem}
+.embed-box h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin:.25rem .5rem .75rem;color:var(--muted)}
+.embed-box iframe{border-radius:10px;width:100%;border:0;display:block}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filter-btn{padding:.4rem .9rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer}
+.filter-btn:hover,.filter-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent2)}
+.track-list{display:flex;flex-direction:column;gap:.4rem;max-height:480px;overflow-y:auto}
+.track-item{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:.85rem;padding:.7rem .9rem;background:var(--card);border:1px solid var(--border);border-radius:10px}
+.track-item.hidden{display:none}.track-item:hover{border-color:rgba(232,93,4,.35)}
+.track-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;color:var(--accent);text-align:center}
+.track-info h4{font-size:.9rem;font-weight:600}.track-info span{font-size:.75rem;color:var(--muted)}
+.track-type{font-size:.65rem;font-weight:700;text-transform:uppercase;padding:.25rem .55rem;border-radius:999px;background:var(--bg2);color:var(--muted);border:1px solid var(--border)}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+.platform-card{display:flex;align-items:center;gap:.75rem;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:.2s}
+.platform-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.platform-icon{width:34px;height:34px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.platform-card strong{display:block;font-size:.88rem}.platform-card span{font-size:.72rem;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.15rem;text-align:center}
+.stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:2.25rem 1.5rem;text-align:center}
+footer p{color:var(--muted);font-size:.85rem}
+footer .social-row{justify-content:center;margin:1rem 0}
+@media(max-width:640px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg2);padding:1.15rem;border-bottom:1px solid var(--border);gap:.9rem}.menu-toggle{display:block}}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#top" class="logo">Mr. <span>Pablunt</span></a>
+<button class="menu-toggle" id="menuBtn" aria-label="Menú">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#proyectos">Proyectos</a>
+<a href="#videos">Videos</a>
+<a href="#escuchar">Spotify</a>
+<a href="#tracks">Tracks</a>
+<a href="#redes">Redes</a>
+<a href="https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq" target="_blank" rel="noopener" class="btn btn-primary">Spotify</a>
+</div>
+</nav>
+<header class="hero" id="top">
+<div class="hero-inner">
+<div class="badge">● Underground · Cuernavaca</div>
+<h1>Rap crudo.<br/><em>Beats propios.</em><br/>Sin filtro.</h1>
+<p class="lead">Mr. Pablunt escribe y rapea. Skip a Skill produce. The Blunt Tapes reúne las grabaciones raw del underground.</p>
+<div class="hero-actions">
+<a href="#videos" class="btn btn-primary">▶ Ver playlist</a>
+<a href="#escuchar" class="btn btn-ghost">Spotify</a>
+<a href="#tracks" class="btn btn-ghost">Tracks</a>
+</div>
+<div class="social-row">
+<a class="social-btn" href="https://www.instagram.com/mrpablunt" target="_blank" rel="noopener" title="Instagram">📷</a>
+<a class="social-btn" href="https://www.youtube.com/@mr.pablunt" target="_blank" rel="noopener" title="YouTube">▶</a>
+<a class="social-btn" href="https://twitter.com/mrpablunt" target="_blank" rel="noopener" title="X">𝕏</a>
+<a class="social-btn" href="https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq" target="_blank" rel="noopener" title="Spotify">🎧</a>
+<a class="social-btn" href="https://slaps.com/mrpablunt" target="_blank" rel="noopener" title="Slaps">🔥</a>
+</div>
+</div>
+</header>
+<section id="proyectos">
+<div class="container">
+<p class="section-label">Proyectos</p>
+<h2 class="section-title">Tres nombres. Un mismo sonido.</h2>
+<p class="section-desc">Cada alias tiene un rol claro dentro del universo Blunt.</p>
+<div class="projects-grid">
+<article class="project-card"><div class="project-icon">🎤</div><h3>Mr. Pablunt</h3><p>Artista principal. Letras, voz y presencia. Hip-hop underground desde Cuernavaca, Morelos.</p><div class="tags"><span class="tag">Rap</span><span class="tag">Letras</span><span class="tag">Singles</span><span class="tag">Álbumes</span></div></article>
+<article class="project-card"><div class="project-icon">🎹</div><h3>Skip a Skill</h3><p>Alias de producción. Beats, instrumentales y catálogo para venta / free for profit.</p><div class="tags"><span class="tag">Beats</span><span class="tag">Instrumentales</span><span class="tag">Producción</span></div></article>
+<article class="project-card"><div class="project-icon">📼</div><h3>The Blunt Tapes</h3><p>Proyecto de grabaciones raw: cyphers, one-shots, sesiones y collabs del circuito underground.</p><div class="tags"><span class="tag">Cyphers</span><span class="tag">Sesiones</span><span class="tag">Collabs</span><span class="tag">Mixtapes</span></div></article>
+</div></div></section>
+<section id="videos" style="background:var(--bg2)">
+<div class="container">
+<p class="section-label">YouTube</p>
+<h2 class="section-title">Playlist oficial</h2>
+<p class="section-desc">86 videos · Reproductor embebido de la playlist Mr. Pablunt.</p>
+<div class="yt-player">
+<iframe src="https://www.youtube.com/embed/videoseries?list=PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz" title="Mr. Pablunt Playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+<a href="https://www.youtube.com/playlist?list=PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz" target="_blank" rel="noopener" class="btn btn-ghost">Abrir playlist en YouTube →</a>
+</div></section>
+<section id="escuchar">
+<div class="container">
+<p class="section-label">Spotify</p>
+<h2 class="section-title">Escucha aquí mismo</h2>
+<p class="section-desc">Players oficiales embebidos.</p>
+<div class="embed-grid">
+<div class="embed-box"><h3>Mr. Pablunt</h3><iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/1AnvsmpaKBoCUQrAKSODlq?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<div class="embed-box"><h3>The Blunt Tapes</h3><iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/1LD7hyuYjhj5NXESVB1ZaL?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+</div></div></section>
+<section id="tracks" style="background:var(--bg2)">
+<div class="container">
+<p class="section-label">Catálogo</p>
+<h2 class="section-title">Tracks y lanzamientos</h2>
+<p class="section-desc">Filtra por tipo.</p>
+<div class="filter-bar" id="filters">
+<button class="filter-btn active" data-filter="all">Todos</button>
+<button class="filter-btn" data-filter="album">Álbum</button>
+<button class="filter-btn" data-filter="single">Single</button>
+<button class="filter-btn" data-filter="cypher">Cypher</button>
+<button class="filter-btn" data-filter="collab">Collab</button>
+<button class="filter-btn" data-filter="session">Sesión</button>
+</div>
+<div class="track-list" id="trackList"></div>
+</div></section>
+<section id="redes">
+<div class="container">
+<p class="section-label">Redes y plataformas</p>
+<h2 class="section-title">Sígueme</h2>
+<p class="section-desc">Enlaces oficiales verificados.</p>
+<div class="platforms">
+<a class="platform-card" href="https://www.instagram.com/mrpablunt" target="_blank" rel="noopener"><div class="platform-icon">📷</div><div><strong>Instagram</strong><span>@mrpablunt</span></div></a>
+<a class="platform-card" href="https://www.youtube.com/@mr.pablunt" target="_blank" rel="noopener"><div class="platform-icon">▶</div><div><strong>YouTube</strong><span>@mr.pablunt</span></div></a>
+<a class="platform-card" href="https://twitter.com/mrpablunt" target="_blank" rel="noopener"><div class="platform-icon">𝕏</div><div><strong>X / Twitter</strong><span>@mrpablunt</span></div></a>
+<a class="platform-card" href="https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq" target="_blank" rel="noopener"><div class="platform-icon">🎧</div><div><strong>Spotify</strong><span>Mr. Pablunt</span></div></a>
+<a class="platform-card" href="https://open.spotify.com/artist/1LD7hyuYjhj5NXESVB1ZaL" target="_blank" rel="noopener"><div class="platform-icon">📼</div><div><strong>Spotify</strong><span>The Blunt Tapes</span></div></a>
+<a class="platform-card" href="https://slaps.com/mrpablunt" target="_blank" rel="noopener"><div class="platform-icon">🔥</div><div><strong>Slaps</strong><span>Beats</span></div></a>
+<a class="platform-card" href="https://www.youtube.com/playlist?list=PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz" target="_blank" rel="noopener"><div class="platform-icon">📋</div><div><strong>Playlist YT</strong><span>86 videos</span></div></a>
+<a class="platform-card" href="https://www.soundon.global/artist/bio/mrpablunt" target="_blank" rel="noopener"><div class="platform-icon">ℹ️</div><div><strong>SoundOn</strong><span>Bio</span></div></a>
+</div></div></section>
+<section id="sobre" style="background:var(--bg2)">
+<div class="container"><div class="about-grid">
+<div><p class="section-label">Origen</p><h2 class="section-title">Cuernavaca, Morelos</h2><p class="section-desc">Escritura desde 2018. Producción desde 2022. Cyphers, one-shots y collabs sin pulir de más.</p></div>
+<div class="stat-grid">
+<div class="stat"><strong>2018</strong><span>Inicio escritura</span></div>
+<div class="stat"><strong>2022</strong><span>Inicio producción</span></div>
+<div class="stat"><strong>86</strong><span>Videos playlist</span></div>
+<div class="stat"><strong>3</strong><span>Proyectos activos</span></div>
+</div></div></div></section>
+<footer>
+<a href="#top" class="logo">Mr. <span style="color:var(--accent)">Pablunt</span></a>
+<div class="social-row">
+<a class="social-btn" href="https://www.instagram.com/mrpablunt" target="_blank" rel="noopener">📷</a>
+<a class="social-btn" href="https://www.youtube.com/@mr.pablunt" target="_blank" rel="noopener">▶</a>
+<a class="social-btn" href="https://twitter.com/mrpablunt" target="_blank" rel="noopener">𝕏</a>
+<a class="social-btn" href="https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq" target="_blank" rel="noopener">🎧</a>
+</div>
+<p>The Blunt Tapes · Skip a Skill · Cuernavaca, MX</p>
+<p style="margin-top:.5rem;font-size:.75rem">© 2026</p>
+</footer>
+<script>
+const TRACKS=[{t:"Nicotina y letras",c:"Jake uno × Mr pablunt × Yammi Cartman × Diurno",type:"collab",y:2026},{t:"Malilla",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Una sola línea",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Perdidos en el under",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Sin cabos sueltos",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Atraco",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Terco",c:"Prod. La Funa Rec.",type:"single",y:2026},{t:"Mixtape Volumen 1 The Blunt Tapes",c:"5 cyphers",type:"album",y:2026},{t:"Fuck Hatters",c:"ft. Azerdho",type:"collab",y:2025},{t:"Cops & Drugs",c:"Jake Uno × Mr Pablunt",type:"collab",y:2025},{t:"Adicto a ti",c:"Fragancia Cruda × Mr. Pablunt",type:"collab",y:2025},{t:"Fui peor",c:"ft. Answer",type:"collab",y:2025},{t:"Rap sin etiquetas",c:"Kietho × Mr Pablunt × Yammi",type:"cypher",y:2025},{t:"Vómito verbal",c:"Prod. The Blunt Tapes",type:"single",y:2025},{t:"Autenticos",c:"Beth Beth × El Yang × M6",type:"collab",y:2025},{t:"Un cypher llamado vida",c:"Akalion, Sofer SCA, Jake One",type:"cypher",y:2025},{t:"Esférico (one shot)",c:"Prod. The Blunt Tapes",type:"session",y:2025},{t:"Reflexiones de humo",c:"Prod. Mr. Pablunt",type:"single",y:2024},{t:"Desafecto",c:"Prod. The Blunt Tapes",type:"single",y:2024},{t:"Tres Vías",c:"Prod. Skip a Skill",type:"single",y:2024},{t:"Sin City",c:"Prod. Mr. Pablunt",type:"single",y:2024},{t:"BAD TO BE [ÁLBUM]",c:"Mr. Pablunt",type:"album",y:2024},{t:"Cypher desde el tercer piso",c:"Kontre × Beto Mayo × Drama × Solik",type:"cypher",y:2024},{t:"El regaño",c:"Sin Rumbo Fijo",type:"album",y:2021},{t:"Ultimadamente",c:"Primer single",type:"single",y:2020}];
+const list=document.getElementById('trackList');
+function render(f='all'){list.innerHTML=TRACKS.map((x,i)=>{const s=f==='all'||x.type===f;return`<div class="track-item ${s?'':'hidden'}"><span class="track-num">${String(i+1).padStart(2,'0')}</span><div class="track-info"><h4>${x.t}</h4><span>${x.c} · ${x.y}</span></div><span class="track-type">${x.type}</span></div>`}).join('')}
+render();
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.filter-btn');if(!b)return;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter)});
+const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
