@@ -20,6 +20,8 @@ nav.scrolled{border-bottom-color:var(--border)}
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;font-size:.875rem;font-weight:600;border-radius:999px;border:none;cursor:pointer;transition:.15s}
 .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:var(--muted);background:var(--card)}
+.btn-dl{background:var(--accent-dim);color:var(--accent2);border:1px solid rgba(232,93,4,.35);padding:.4rem .85rem;font-size:.78rem}
+.btn-dl:hover{background:rgba(232,93,4,.25)}
 .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 1.5rem 4rem;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(232,93,4,.18),transparent)}
@@ -65,8 +67,16 @@ section{padding:4.5rem 1.5rem}.container{max-width:1100px;margin:0 auto}
 .platform-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .platform-icon{width:34px;height:34px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:1rem}
 .platform-card strong{display:block;font-size:.88rem}.platform-card span{font-size:.72rem;color:var(--muted)}
+.dl-grid{display:flex;flex-direction:column;gap:.5rem}
+.dl-item{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:1rem;padding:1rem 1.15rem;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:border-color .2s}
+.dl-item:hover{border-color:rgba(232,93,4,.4)}
+.dl-icon{width:40px;height:40px;border-radius:10px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.dl-info h4{font-size:.95rem;font-weight:600;margin-bottom:.15rem}
+.dl-info span{font-size:.75rem;color:var(--muted)}
+.dl-empty{text-align:center;padding:2.5rem 1.5rem;background:var(--card);border:1px dashed var(--border);border-radius:14px;color:var(--muted)}
+.dl-empty strong{display:block;color:var(--text);margin-bottom:.5rem;font-family:'Space Grotesk',sans-serif}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.dl-item{grid-template-columns:40px 1fr}}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.15rem;text-align:center}
 .stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--accent)}
@@ -86,6 +96,7 @@ footer .social-row{justify-content:center;margin:1rem 0}
 <a href="#videos">Videos</a>
 <a href="#escuchar">Spotify</a>
 <a href="#tracks">Tracks</a>
+<a href="#descargas">Descargas</a>
 <a href="#redes">Redes</a>
 <a href="https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq" target="_blank" rel="noopener" class="btn btn-primary">Spotify</a>
 </div>
@@ -97,8 +108,8 @@ footer .social-row{justify-content:center;margin:1rem 0}
 <p class="lead">Mr. Pablunt escribe y rapea. Skip a Skill produce. The Blunt Tapes reúne las grabaciones raw del underground.</p>
 <div class="hero-actions">
 <a href="#videos" class="btn btn-primary">▶ Ver playlist</a>
+<a href="#descargas" class="btn btn-ghost">↓ Descargas</a>
 <a href="#escuchar" class="btn btn-ghost">Spotify</a>
-<a href="#tracks" class="btn btn-ghost">Tracks</a>
 </div>
 <div class="social-row">
 <a class="social-btn" href="https://www.instagram.com/mrpablunt" target="_blank" rel="noopener" title="Instagram">📷</a>
@@ -153,7 +164,18 @@ footer .social-row{justify-content:center;margin:1rem 0}
 </div>
 <div class="track-list" id="trackList"></div>
 </div></section>
-<section id="redes">
+<section id="descargas">
+<div class="container">
+<p class="section-label">Free downloads</p>
+<h2 class="section-title">Descargas</h2>
+<p class="section-desc">Beats, instrumentales y material free. Sube archivos a la carpeta pública de Drive y aparecen aquí.</p>
+<div class="dl-grid" id="dlList"></div>
+<p style="margin-top:1.25rem">
+<a href="https://drive.google.com/drive/folders/1GUUaAfNPbmpbaYxJdOOGMpvOzhZLe9yd" target="_blank" rel="noopener" class="btn btn-ghost">Abrir carpeta en Drive →</a>
+</p>
+</div>
+</section>
+<section id="redes" style="background:var(--bg2)">
 <div class="container">
 <p class="section-label">Redes y plataformas</p>
 <h2 class="section-title">Sígueme</h2>
@@ -168,7 +190,7 @@ footer .social-row{justify-content:center;margin:1rem 0}
 <a class="platform-card" href="https://www.youtube.com/playlist?list=PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz" target="_blank" rel="noopener"><div class="platform-icon">📋</div><div><strong>Playlist YT</strong><span>86 videos</span></div></a>
 <a class="platform-card" href="https://www.soundon.global/artist/bio/mrpablunt" target="_blank" rel="noopener"><div class="platform-icon">ℹ️</div><div><strong>SoundOn</strong><span>Bio</span></div></a>
 </div></div></section>
-<section id="sobre" style="background:var(--bg2)">
+<section id="sobre">
 <div class="container"><div class="about-grid">
 <div><p class="section-label">Origen</p><h2 class="section-title">Cuernavaca, Morelos</h2><p class="section-desc">Escritura desde 2018. Producción desde 2022. Cyphers, one-shots y collabs sin pulir de más.</p></div>
 <div class="stat-grid">
@@ -189,6 +211,17 @@ footer .social-row{justify-content:center;margin:1rem 0}
 <p style="margin-top:.5rem;font-size:.75rem">© 2026</p>
 </footer>
 <script>
+const DOWNLOADS = [];
+const FOLDER_PUBLIC = "https://drive.google.com/drive/folders/1GUUaAfNPbmpbaYxJdOOGMpvOzhZLe9yd";
+const dlList = document.getElementById("dlList");
+if (DOWNLOADS.length === 0) {
+  dlList.innerHTML = `<div class="dl-empty"><strong>Aún no hay archivos públicos</strong>Sube beats o packs a la carpeta <em>08_DESCARGAS_PUBLICAS</em> en Drive, compártelos como “Cualquiera con el enlace” y avísame para publicarlos aquí.<br/><br/><a href="${FOLDER_PUBLIC}" target="_blank" rel="noopener" class="btn btn-ghost">Ver carpeta Drive</a></div>`;
+} else {
+  dlList.innerHTML = DOWNLOADS.map(d => {
+    const href = d.id ? `https://drive.google.com/uc?export=download&id=${d.id}` : (d.url || FOLDER_PUBLIC);
+    return `<div class="dl-item"><div class="dl-icon">↓</div><div class="dl-info"><h4>${d.title}</h4><span>${d.type || "Archivo"}${d.size ? " · " + d.size : ""}</span></div><a class="btn btn-dl" href="${href}" target="_blank" rel="noopener">Descargar</a></div>`;
+  }).join("");
+}
 const TRACKS=[{t:"Nicotina y letras",c:"Jake uno × Mr pablunt × Yammi Cartman × Diurno",type:"collab",y:2026},{t:"Malilla",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Una sola línea",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Perdidos en el under",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Sin cabos sueltos",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Atraco",c:"Jake uno × Mr pablunt",type:"collab",y:2026},{t:"Terco",c:"Prod. La Funa Rec.",type:"single",y:2026},{t:"Mixtape Volumen 1 The Blunt Tapes",c:"5 cyphers",type:"album",y:2026},{t:"Fuck Hatters",c:"ft. Azerdho",type:"collab",y:2025},{t:"Cops & Drugs",c:"Jake Uno × Mr Pablunt",type:"collab",y:2025},{t:"Adicto a ti",c:"Fragancia Cruda × Mr. Pablunt",type:"collab",y:2025},{t:"Fui peor",c:"ft. Answer",type:"collab",y:2025},{t:"Rap sin etiquetas",c:"Kietho × Mr Pablunt × Yammi",type:"cypher",y:2025},{t:"Vómito verbal",c:"Prod. The Blunt Tapes",type:"single",y:2025},{t:"Autenticos",c:"Beth Beth × El Yang × M6",type:"collab",y:2025},{t:"Un cypher llamado vida",c:"Akalion, Sofer SCA, Jake One",type:"cypher",y:2025},{t:"Esférico (one shot)",c:"Prod. The Blunt Tapes",type:"session",y:2025},{t:"Reflexiones de humo",c:"Prod. Mr. Pablunt",type:"single",y:2024},{t:"Desafecto",c:"Prod. The Blunt Tapes",type:"single",y:2024},{t:"Tres Vías",c:"Prod. Skip a Skill",type:"single",y:2024},{t:"Sin City",c:"Prod. Mr. Pablunt",type:"single",y:2024},{t:"BAD TO BE [ÁLBUM]",c:"Mr. Pablunt",type:"album",y:2024},{t:"Cypher desde el tercer piso",c:"Kontre × Beto Mayo × Drama × Solik",type:"cypher",y:2024},{t:"El regaño",c:"Sin Rumbo Fijo",type:"album",y:2021},{t:"Ultimadamente",c:"Primer single",type:"single",y:2020}];
 const list=document.getElementById('trackList');
 function render(f='all'){list.innerHTML=TRACKS.map((x,i)=>{const s=f==='all'||x.type===f;return`<div class="track-item ${s?'':'hidden'}"><span class="track-num">${String(i+1).padStart(2,'0')}</span><div class="track-info"><h4>${x.t}</h4><span>${x.c} · ${x.y}</span></div><span class="track-type">${x.type}</span></div>`}).join('')}
