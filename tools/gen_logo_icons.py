@@ -15,4 +15,9 @@ def render(size, pad):
 
 render(32, 2).save('assets/favicon-32.png')
 render(180, 14).save('assets/apple-touch-icon.png')
-print('ok favicon-32.png, apple-touch-icon.png')
+
+# Marca para la página (nav 26 px y hero ~62 px): 160 px de ancho cubre 2x sin pesar 23 KB.
+mark = Image.open(SRC).convert('RGBA')
+mark.thumbnail((160, 160), Image.LANCZOS)
+mark.save('assets/logo-mark.webp', quality=82, method=6)
+print('ok favicon-32.png, apple-touch-icon.png, logo-mark.webp', mark.size)

@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .nav.is-stuck{border-bottom-color:var(--site-border);background:color-mix(in srgb,var(--site-bg) 94%,transparent)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;margin-right:auto}
-.brand svg{display:block;flex:none}
+.brand svg,.brand img{display:block;flex:none;width:26px;height:auto}
 .brand b{color:var(--site-accent);font-weight:700}
 .nav-links{display:flex;align-items:center;gap:4px}
 .nav-links a{
@@ -120,7 +120,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .hero>.wrap{position:relative;z-index:1}
 .hero-mark{display:flex;align-items:center;justify-content:center;color:var(--site-fg);margin:0 auto calc(20px * var(--site-space,1))}
-.hero-mark svg{width:clamp(46px,7vw,62px);height:auto;filter:drop-shadow(0 10px 26px rgba(194,39,45,.4))}
+.hero-mark svg,.hero-mark img{width:clamp(46px,7vw,62px);height:auto;filter:drop-shadow(0 10px 26px rgba(194,39,45,.34))}
 .pill{
   display:inline-flex;align-items:center;gap:10px;
   padding:7px 8px 7px 16px;border:1px solid var(--site-border);border-radius:999px;
