@@ -477,6 +477,33 @@ footer{border-top:1px solid var(--site-border);padding:calc(52px * var(--site-sp
 .hero .wrap>[data-rise]:nth-child(6){animation-delay:.28s}
 .hero .wrap>[data-rise]:nth-child(7){animation-delay:.34s}
 
+/* ---------- la app: TBT Mastering Bot ---------- */
+.app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:calc(26px * var(--site-space,1));align-items:start}
+.app-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.app-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.as-n{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--site-accent);border:1px solid var(--accent-line);border-radius:10px;padding:7px 0;text-align:center;background:var(--accent-dim)}
+.app-steps b{display:block;font-family:var(--display);font-size:calc(17.5px * var(--site-type,1));letter-spacing:-.01em;margin-bottom:3px}
+.app-steps p{margin:0;color:var(--site-muted);font-size:14.6px;line-height:1.55}
+.app-modes{display:grid;gap:10px;margin-top:calc(22px * var(--site-space,1))}
+.am{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:baseline;padding:11px 14px;border:1px solid var(--site-border);border-radius:12px;background:var(--surface-2);font-size:13.6px;color:var(--site-muted)}
+.am b{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--site-fg)}
+.app-panel{margin:0;padding:calc(20px * var(--site-space,1));border:1px solid var(--site-border);border-radius:calc(var(--site-radius) + 2px);background:linear-gradient(180deg,var(--surface-2),var(--site-bg))}
+.app-panel svg{display:block;width:100%;height:auto}
+.app-meters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.app-meters div{border:1px solid var(--site-border);border-radius:12px;background:var(--site-bg);padding:12px 10px;text-align:center}
+.app-meters b{display:block;font-family:var(--display);font-size:calc(22px * var(--site-type,1));color:var(--site-fg)}
+.app-meters span{display:block;margin-top:3px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--site-muted)}
+.app-panel figcaption{margin-top:12px;font-size:13px;color:var(--site-muted);line-height:1.5}
+.app-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:calc(28px * var(--site-space,1))}
+.app-note{max-width:76ch;margin:14px 0 0;font-size:13.6px;color:var(--site-muted);line-height:1.6}
+@media(max-width:900px){
+  .app-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .app-steps li{grid-template-columns:38px 1fr}
+  .am{grid-template-columns:1fr;gap:4px}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:1040px){
   .frame-body{grid-template-columns:1fr}

@@ -41,7 +41,7 @@ Dos hosts, mismo `dist/`:
 
 ### Qué revisa el QA (`tools/qa.mjs`)
 
-Imprime JSON y sale con código ≠ 0 si algo falla: errores de consola; desborde horizontal en 320/390/768/1024/1440; peso y peticiones de la carga inicial; LCP/CLS/TTFB; catálogo (25 → filtro collab → 25); validación y deep link del formulario; apertura de FAQ; que el facade de YouTube no monte iframe hasta el clic y que los embeds de Spotify aparezcan al hacer scroll; imágenes sin `alt` o sin decodificar; controles sin label; iframes sin title; fuentes cargadas; JSON-LD presente y parseable; ausencia de la sección FlujoLocal; estado HTTP de todos los enlaces salientes.
+Imprime JSON y sale con código ≠ 0 si algo falla: errores de consola; desborde horizontal en 320/390/768/1024/1440; peso y peticiones de la carga inicial; LCP/CLS/TTFB; catálogo (43 → filtro collab → 43); sección `#app` completa (enlace del nav, 3 pasos, 3 presets, 3 medidores, 3 CTA y su SVG etiquetado) y `SoftwareApplication` dentro del JSON-LD; validación y deep link del formulario; apertura de FAQ; que el facade de YouTube no monte iframe hasta el clic y que los embeds de Spotify aparezcan al hacer scroll; imágenes sin `alt` o sin decodificar; controles sin label; iframes sin title; fuentes cargadas; JSON-LD presente y parseable; ausencia de la sección FlujoLocal; estado HTTP de todos los enlaces salientes.
 
 ## Reglas del proyecto
 

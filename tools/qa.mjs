@@ -98,6 +98,16 @@ out.spotify = {
   placeholders: await page.locator('.embed-ph').count()
 };
 
+out.app = {
+  seccion: await page.locator('#app').count(),
+  navEnlace: await page.locator('.nav-links a[href="#app"]').count(),
+  pasos: await page.locator('#app .app-steps li').count(),
+  modos: await page.locator('#app .am').count(),
+  medidores: await page.locator('#app .app-meters div').count(),
+  ctas: await page.locator('#app .app-cta a').count(),
+  svgEtiquetado: await page.locator('#app svg[role="img"][aria-label]').count()
+};
+
 out.recursos = await page.evaluate(() => ({
   imgs: [...document.images].length,
   sinAlt: [...document.images].filter(i => !i.hasAttribute('alt')).length,
@@ -139,7 +149,10 @@ const red = Object.values(out.overflow).some(v => v !== 0) || errors.length ||
   out.catalogo.total !== out.catalogo.reabierto || out.recursos.sinDecodificar ||
   out.vitals.lcp > 2000 || out.vitals.cls > 0.1 || out.recursos.sinAlt ||
   out.recursos.iframesSinTitle || out.jsonld.includes('ERROR PARSE') ||
-  out.prohibido.seccionFlujoLocal || (out.enlaces && out.enlaces.muertos.length);
+  out.prohibido.seccionFlujoLocal || !out.jsonld.includes('SoftwareApplication') ||
+  out.app.seccion !== 1 || out.app.navEnlace !== 1 || out.app.pasos !== 3 ||
+  out.app.modos !== 3 || out.app.ctas !== 3 || !out.app.svgEtiquetado ||
+  (out.enlaces && out.enlaces.muertos.length);
 out.VERDE = !red;
 console.log(JSON.stringify(out, null, 1));
 await b.close();
