@@ -105,6 +105,7 @@ out.app = {
   modos: await page.locator('#app .am').count(),
   medidores: await page.locator('#app .app-meters div').count(),
   ctas: await page.locator('#app .app-cta a').count(),
+  ctaCodigo: await page.locator('#app .app-cta a[href*="github"]').count(),
   svgEtiquetado: await page.locator('#app svg[role="img"][aria-label]').count()
 };
 
@@ -151,7 +152,7 @@ const red = Object.values(out.overflow).some(v => v !== 0) || errors.length ||
   out.recursos.iframesSinTitle || out.jsonld.includes('ERROR PARSE') ||
   out.prohibido.seccionFlujoLocal || !out.jsonld.includes('SoftwareApplication') ||
   out.app.seccion !== 1 || out.app.navEnlace !== 1 || out.app.pasos !== 3 ||
-  out.app.modos !== 3 || out.app.ctas !== 3 || !out.app.svgEtiquetado ||
+  out.app.modos !== 3 || out.app.ctas !== 2 || out.app.ctaCodigo !== 0 || !out.app.svgEtiquetado ||
   (out.enlaces && out.enlaces.muertos.length);
 out.VERDE = !red;
 console.log(JSON.stringify(out, null, 1));
