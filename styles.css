@@ -365,6 +365,7 @@ h2{font-family:var(--display);font-weight:700;font-size:calc(40px * var(--site-t
 @keyframes dl-pulse{0%,100%{opacity:1}50%{opacity:.28}}
 .dl-copy b{display:block;font-family:var(--display);font-size:calc(20px * var(--site-type,1));font-weight:700;letter-spacing:-.02em;color:var(--site-fg);margin-bottom:8px}
 .dl-copy p{margin:0;color:var(--site-muted);font-size:14.8px;max-width:52ch}
+.dl-copy .btn{margin-top:calc(16px * var(--site-space,1))}
 .dl-copy em{color:var(--site-fg);font-style:normal;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
 
 /* ---------- platforms ---------- */

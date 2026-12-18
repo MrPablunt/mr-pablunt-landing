@@ -6,6 +6,8 @@
 
   var DOWNLOADS = [];
 
+  /* Año = fecha de publicación en Apple Music (API oficial, país MX) cuando el
+     tema está distribuido; los de 2026 son de YouTube y aún no suben a DSP. */
   var TRACKS = [
     { t: 'Nicotina y letras', c: 'Jake uno × Mr pablunt × Yammi Cartman × Diurno', type: 'collab', y: 2026 },
     { t: 'Malilla', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
@@ -15,22 +17,40 @@
     { t: 'Atraco', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
     { t: 'Terco', c: 'Prod. La Funa Rec.', type: 'single', y: 2026 },
     { t: 'Mixtape Volumen 1 The Blunt Tapes', c: '5 cyphers', type: 'album', y: 2026 },
+    { t: 'Nitche', c: 'Mr. Pablunt', type: 'single', y: 2025 },
+    { t: 'Hip Hop vida', c: 'Mr. Pablunt × Jake One × Brillante Febo', type: 'collab', y: 2025 },
+    { t: 'Mooving on', c: 'Mr. Pablunt feat. Jake One', type: 'collab', y: 2025 },
+    { t: 'Autenticos', c: 'Beth Beth × El Yang × M6', type: 'collab', y: 2025 },
+    { t: 'Un par clonado', c: 'Mr. Pablunt', type: 'single', y: 2025 },
+    { t: 'Vintage', c: 'Mr. Pablunt', type: 'single', y: 2025 },
     { t: 'Fuck Hatters', c: 'ft. Azerdho', type: 'collab', y: 2025 },
     { t: 'Cops & Drugs', c: 'Jake Uno × Mr Pablunt', type: 'collab', y: 2025 },
     { t: 'Adicto a ti', c: 'Fragancia Cruda × Mr. Pablunt', type: 'collab', y: 2025 },
     { t: 'Fui peor', c: 'ft. Answer', type: 'collab', y: 2025 },
     { t: 'Rap sin etiquetas', c: 'Kietho × Mr Pablunt × Yammi', type: 'cypher', y: 2025 },
-    { t: 'Vómito verbal', c: 'Prod. The Blunt Tapes', type: 'single', y: 2025 },
-    { t: 'Autenticos', c: 'Beth Beth × El Yang × M6', type: 'collab', y: 2025 },
     { t: 'Un cypher llamado vida', c: 'Akalion, Sofer SCA, Jake One', type: 'cypher', y: 2025 },
-    { t: 'Esférico (one shot)', c: 'Prod. The Blunt Tapes', type: 'session', y: 2025 },
-    { t: 'Reflexiones de humo', c: 'Prod. Mr. Pablunt', type: 'single', y: 2024 },
-    { t: 'Desafecto', c: 'Prod. The Blunt Tapes', type: 'single', y: 2024 },
+    { t: 'Efecto Dominó', c: 'Dalí Alí feat. Mr. Pablunt', type: 'collab', y: 2024 },
+    { t: 'Esférico (one shot)', c: 'Prod. The Blunt Tapes', type: 'session', y: 2024 },
+    { t: 'Desordenes mentales', c: 'Mr. Pablunt × solik × Ciclon', type: 'collab', y: 2024 },
+    { t: 'Hasta la luna', c: 'Mr. Pablunt × Abarca', type: 'collab', y: 2024 },
     { t: 'Tres Vías', c: 'Prod. Skip a Skill', type: 'single', y: 2024 },
+    { t: 'Bendita la banda', c: 'Mr. Pablunt × Gallo24 × avicci barone × z kilo', type: 'collab', y: 2024 },
+    { t: 'Perdidos', c: 'Mr. Pablunt', type: 'single', y: 2024 },
+    { t: 'Crudo & Gourmet', c: 'Mr. Pablunt × Brillante Febo × Jhonny Solo', type: 'collab', y: 2024 },
+    { t: 'Corte Samurai', c: 'Mr. Pablunt', type: 'single', y: 2024 },
+    { t: 'Asensor', c: 'Mr. Pablunt × Jake One', type: 'collab', y: 2024 },
+    { t: 'Flotando', c: 'Mr. Pablunt × Lekso One', type: 'collab', y: 2024 },
+    { t: 'Vómito verbal', c: 'Prod. The Blunt Tapes', type: 'single', y: 2024 },
+    { t: 'Desafecto', c: 'Prod. The Blunt Tapes', type: 'single', y: 2024 },
     { t: 'Sin City', c: 'Prod. Mr. Pablunt', type: 'single', y: 2024 },
     { t: 'BAD TO BE [ÁLBUM]', c: 'Mr. Pablunt', type: 'album', y: 2024 },
     { t: 'Cypher desde el tercer piso', c: 'Kontre × Beto Mayo × Drama × Solik', type: 'cypher', y: 2024 },
+    { t: 'Muévelo', c: 'Angelo TM feat. Mr. Pablunt & Kontre', type: 'collab', y: 2023 },
+    { t: 'La Santa Madrina Pt. 1', c: 'Mr. Pablunt', type: 'single', y: 2023 },
+    { t: 'From the Hutch #1', c: 'Mr. Pablunt × Foncé Tenebro × TOREK KARMA', type: 'collab', y: 2022 },
     { t: 'El regaño', c: 'Sin Rumbo Fijo', type: 'album', y: 2021 },
+    { t: 'By the Pool', c: 'Burning House feat. Mr. Pablunt', type: 'collab', y: 2021 },
+    { t: 'Reflexiones de humo', c: 'Prod. Mr. Pablunt', type: 'single', y: 2021 },
     { t: 'Ultimadamente', c: 'Primer single', type: 'single', y: 2020 }
   ];
 
@@ -84,13 +104,15 @@
       var cls = (k === 'collab' || k === 'cypher') ? '' : (k === 'session' ? ' class="dim"' : ' class="alt"');
       return '<span><i' + cls + '></i>' + TYPE_LABEL[k] + ' · ' + byType[k] + '</span>';
     }).join('');
+  var statTracks = el('statTracks');
+  if (statTracks) statTracks.textContent = TRACKS.length;
   requestAnimationFrame(function () { el('barTop').style.width = share + '%'; });
 
   /* ---------- banda en rotación ---------- */
   var COVERS = [
-    { t: 'Esférico', y: 2025, img: 'esferico' },
-    { t: 'Asensor', y: 2026, img: 'asensor' },
-    { t: 'Efecto Dominó', y: 2026, img: 'efecto_domino' }
+    { t: 'Esférico', y: 2024, img: 'esferico' },
+    { t: 'Asensor', y: 2024, img: 'asensor' },
+    { t: 'Efecto Dominó', y: 2024, img: 'efecto_domino' }
   ];
   var feat = COVERS.map(function (c) {
     return '<span class="tape-ic"><img class="tape-art" src="assets/' + c.img + '.jpg" alt="" width="60" height="60"/>' +
@@ -121,9 +143,10 @@
       '<div class="dl-art"><picture>' +
       '<source srcset="assets/cassette-sq.webp" type="image/webp"/>' +
       '<img src="assets/cassette-sq.jpg" alt="Casete transparente sobre concreto oscuro" loading="lazy" width="640" height="640"/>' +
-      '</picture><span class="dl-badge">sin material</span></div>' +
-      '<div class="dl-copy"><b>Aún no hay archivos públicos</b>' +
-      '<p>Sube beats o packs a la carpeta <em>08_DESCARGAS_PUBLICAS</em> de Drive, compártelos como «Cualquiera con el enlace» y avísame para publicarlos aquí.</p></div></div>';
+      '</picture><span class="dl-badge">próximamente</span></div>' +
+      '<div class="dl-copy"><b>Próximamente</b>' +
+      '<p>Aquí se publican los packs de beats de <em>Skip a Skill</em>, las sesiones crudas de <em>The Blunt Tapes</em> y los temas que salen del archivo. Sin registro y gratis cuando estén listos.</p>' +
+      '<a class="btn btn-ghost btn-sm" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hola, quiero el material de descargas cuando esté listo.') + '">Avísame cuando suban algo</a></div></div>';
   } else {
     dl.innerHTML = DOWNLOADS.map(function (d) {
       var href = d.id ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(d.id) : (d.url || DRIVE_FOLDER);
