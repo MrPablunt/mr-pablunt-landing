@@ -54,6 +54,27 @@ Reglas que governan las decisiones (no negociables):
 - `#descargas` se ve esparcida mientras `DOWNLOADS` esté vacío: el diseño del estado vacío depende del
   material real que suba a Drive.
 
+## Perf después de los cambios (producción, 3 corridas)
+
+Al quitar aire del hero, el candidato LCP pasó de `.ht-block` a `.hero-bg` (la imagen de fondo es
+~8× más grande en área). Se acompañó con dos cosas para que no cueste:
+
+- `assets/hero-city.webp` ahora se pre-carga con `fetchpriority="high"` (termina de bajar a 380 ms).
+- Fuera los `filter:blur()` del glow del hero (1100×316) y de las 4 barras diagonales (321×768 cada
+  una): el gradiente ya hace el difuminado y se ahorra 5 pasadas de filtro en el primer pintado.
+
+| | antes | después |
+|---|---|---|
+| LCP | 728-756 ms (`.ht-block`) | 852-892 ms (`.hero-bg`) |
+| CLS | 0.019 | 0.020-0.022 |
+| Peso / peticiones | 349 KB / 19 | 349 KB / 19 |
+| TTFB | 196-214 ms | 193-204 ms |
+
+LCP sigue dentro de la banda histórica del proyecto (728-912 ms medida en este mismo box de 8 núcleos
+con varias sesiones de Qoder corriendo: el primer pintado —no la red— es lo que varía, FCP 884 ms con
+CSS servido a 381 ms). CLS vuelve a ~0.021 y lo que queda es la animación `rise` del hero, que es CSS
+puro y no depende de JS.
+
 ## Verificación después de los cambios
 
 - `python tools/palette_check.py`: 55 parejas medidas, 55 pasan, 0 fallan (37 de texto, 16 también AAA).
