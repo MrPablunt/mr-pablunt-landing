@@ -1,0 +1,371 @@
+(function () {
+  'use strict';
+
+  var WA_NUMBER = '527771796162';
+  var DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1GUUaAfNPbmpbaYxJdOOGMpvOzhZLe9yd';
+
+  var DOWNLOADS = [];
+
+  var TRACKS = [
+    { t: 'Nicotina y letras', c: 'Jake uno × Mr pablunt × Yammi Cartman × Diurno', type: 'collab', y: 2026 },
+    { t: 'Malilla', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
+    { t: 'Una sola línea', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
+    { t: 'Perdidos en el under', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
+    { t: 'Sin cabos sueltos', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
+    { t: 'Atraco', c: 'Jake uno × Mr pablunt', type: 'collab', y: 2026 },
+    { t: 'Terco', c: 'Prod. La Funa Rec.', type: 'single', y: 2026 },
+    { t: 'Mixtape Volumen 1 The Blunt Tapes', c: '5 cyphers', type: 'album', y: 2026 },
+    { t: 'Fuck Hatters', c: 'ft. Azerdho', type: 'collab', y: 2025 },
+    { t: 'Cops & Drugs', c: 'Jake Uno × Mr Pablunt', type: 'collab', y: 2025 },
+    { t: 'Adicto a ti', c: 'Fragancia Cruda × Mr. Pablunt', type: 'collab', y: 2025 },
+    { t: 'Fui peor', c: 'ft. Answer', type: 'collab', y: 2025 },
+    { t: 'Rap sin etiquetas', c: 'Kietho × Mr Pablunt × Yammi', type: 'cypher', y: 2025 },
+    { t: 'Vómito verbal', c: 'Prod. The Blunt Tapes', type: 'single', y: 2025 },
+    { t: 'Autenticos', c: 'Beth Beth × El Yang × M6', type: 'collab', y: 2025 },
+    { t: 'Un cypher llamado vida', c: 'Akalion, Sofer SCA, Jake One', type: 'cypher', y: 2025 },
+    { t: 'Esférico (one shot)', c: 'Prod. The Blunt Tapes', type: 'session', y: 2025 },
+    { t: 'Reflexiones de humo', c: 'Prod. Mr. Pablunt', type: 'single', y: 2024 },
+    { t: 'Desafecto', c: 'Prod. The Blunt Tapes', type: 'single', y: 2024 },
+    { t: 'Tres Vías', c: 'Prod. Skip a Skill', type: 'single', y: 2024 },
+    { t: 'Sin City', c: 'Prod. Mr. Pablunt', type: 'single', y: 2024 },
+    { t: 'BAD TO BE [ÁLBUM]', c: 'Mr. Pablunt', type: 'album', y: 2024 },
+    { t: 'Cypher desde el tercer piso', c: 'Kontre × Beto Mayo × Drama × Solik', type: 'cypher', y: 2024 },
+    { t: 'El regaño', c: 'Sin Rumbo Fijo', type: 'album', y: 2021 },
+    { t: 'Ultimadamente', c: 'Primer single', type: 'single', y: 2020 }
+  ];
+
+  var TYPE_LABEL = { album: 'Álbum', single: 'Single', collab: 'Collab', cypher: 'Cypher', session: 'Sesión' };
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  /* ---------- catálogo ---------- */
+  var list = el('trackList');
+  var countEl = el('trackCount');
+
+  function renderTracks(filter) {
+    var shown = 0;
+    list.innerHTML = TRACKS.map(function (x, i) {
+      var on = filter === 'all' || x.type === filter;
+      if (on) shown++;
+      return '<div class="track"' + (on ? '' : ' hidden') + '>' +
+        '<span class="track-n">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div><h4 class="track-t">' + esc(x.t) + '</h4>' +
+        '<p class="track-c">' + esc(x.c) + ' · ' + x.y + '</p></div>' +
+        '<span class="kind" data-kind="' + x.type + '">' + TYPE_LABEL[x.type] + '</span>' +
+        '</div>';
+    }).join('');
+    countEl.textContent = shown + (filter === 'all' ? ' tracks' : ' de ' + TRACKS.length);
+  }
+
+  el('filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    this.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    renderTracks(btn.dataset.filter);
+  });
+  renderTracks('all');
+
+  /* ---------- reparto del catálogo ---------- */
+  var byType = {};
+  TRACKS.forEach(function (x) { byType[x.type] = (byType[x.type] || 0) + 1; });
+  var withGuest = (byType.collab || 0) + (byType.cypher || 0);
+  var share = Math.round((withGuest / TRACKS.length) * 100);
+  el('catalogTotal').textContent = withGuest + ' / ' + TRACKS.length + ' temas';
+  el('catalogLegend').innerHTML = Object.keys(TYPE_LABEL)
+    .filter(function (k) { return byType[k]; })
+    .sort(function (a, b) { return byType[b] - byType[a]; })
+    .map(function (k) {
+      var cls = (k === 'collab' || k === 'cypher') ? '' : (k === 'session' ? ' class="dim"' : ' class="alt"');
+      return '<span><i' + cls + '></i>' + TYPE_LABEL[k] + ' · ' + byType[k] + '</span>';
+    }).join('');
+  requestAnimationFrame(function () { el('barTop').style.width = share + '%'; });
+
+  /* ---------- banda en rotación ---------- */
+  var COVERS = [
+    { t: 'Esférico', y: 2025, img: 'esferico' },
+    { t: 'Asensor', y: 2026, img: 'asensor' },
+    { t: 'Efecto Dominó', y: 2026, img: 'efecto_domino' }
+  ];
+  var feat = COVERS.map(function (c) {
+    return '<span class="tape-ic"><img class="tape-art" src="assets/' + c.img + '.jpg" alt="" width="60" height="60"/>' +
+      esc(c.t) + '<b>' + c.y + '</b></span>';
+  }).join('') + TRACKS.filter(function (x) { return x.type === 'album' || x.type === 'single'; }).slice(0, 5).map(function (x) {
+    return '<span class="tape-ic"><i class="tape-reel" aria-hidden="true"></i>' + esc(x.t) + '<b>' + x.y + '</b></span>';
+  }).join('');
+  var cats = TRACKS.slice(0, 14).map(function (x) {
+    return '<span class="tape-ic plain">' + esc(x.t) + '<b>' + x.y + '</b></span>';
+  }).join('');
+
+  function fillTape(id, html) {
+    var row = el(id);
+    if (!row) return;
+    row.innerHTML = '<div class="tape-run">' + html + '</div><div class="tape-run">' + html + '</div>';
+  }
+  fillTape('tapeFeat', feat);
+  fillTape('tapeCats', cats);
+
+  var years = TRACKS.map(function (x) { return x.y; });
+  var meta = el('tapeMeta');
+  if (meta) meta.textContent = TRACKS.length + ' temas catalogados · ' + Math.min.apply(null, years) + ' → ' + Math.max.apply(null, years);
+
+  /* ---------- descargas ---------- */
+  var dl = el('dlList');
+  if (!DOWNLOADS.length) {
+    dl.innerHTML = '<div class="dl-empty">' +
+      '<div class="dl-art"><picture>' +
+      '<source srcset="assets/cassette-sq.webp" type="image/webp"/>' +
+      '<img src="assets/cassette-sq.jpg" alt="Casete transparente sobre concreto oscuro" loading="lazy" width="640" height="640"/>' +
+      '</picture><span class="dl-badge">sin material</span></div>' +
+      '<div class="dl-copy"><b>Aún no hay archivos públicos</b>' +
+      '<p>Sube beats o packs a la carpeta <em>08_DESCARGAS_PUBLICAS</em> de Drive, compártelos como «Cualquiera con el enlace» y avísame para publicarlos aquí.</p></div></div>';
+  } else {
+    dl.innerHTML = DOWNLOADS.map(function (d) {
+      var href = d.id ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(d.id) : (d.url || DRIVE_FOLDER);
+      return '<div class="dl-item"><span class="dl-kind">' + esc((d.type || 'Archivo').slice(0, 5)) + '</span>' +
+        '<div><h4>' + esc(d.title) + '</h4><p>' + esc(d.type || 'Archivo') + (d.size ? ' · ' + esc(d.size) : '') + '</p></div>' +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">Descargar</a></div>';
+    }).join('');
+  }
+
+  /* ---------- nav ---------- */
+  var nav = el('nav');
+  var burger = el('burger');
+  var links = el('navLinks');
+
+  addEventListener('scroll', function () {
+    nav.classList.toggle('is-stuck', scrollY > 24);
+  }, { passive: true });
+
+  burger.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  links.addEventListener('click', function (e) {
+    if (!e.target.closest('a')) return;
+    links.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && links.classList.contains('open')) {
+      links.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.focus();
+    }
+  });
+
+  var navMap = {};
+  links.querySelectorAll('a[href^="#"]').forEach(function (a) { navMap[a.getAttribute('href').slice(1)] = a; });
+  var watched = Object.keys(navMap).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var ratio = {};
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ratio[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
+      var best = '', bestRatio = 0;
+      Object.keys(ratio).forEach(function (id) {
+        if (ratio[id] > bestRatio) { bestRatio = ratio[id]; best = id; }
+      });
+      Object.keys(navMap).forEach(function (id) { navMap[id].classList.toggle('is-active', id === best); });
+    }, { rootMargin: '-96px 0px -45% 0px', threshold: [0, 0.2, 0.5, 0.8, 1] });
+    watched.forEach(function (sec) { spy.observe(sec); });
+  }
+
+  /* ---------- faq ---------- */
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.faq-item');
+      var open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      q.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ---------- reproductores diferidos ---------- */
+  var YT_LIST = 'PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz';
+
+  var facade = el('ytFacade');
+  if (facade) {
+    facade.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + YT_LIST + '&autoplay=1';
+      f.title = 'Playlist oficial de Mr. Pablunt en YouTube';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen', '');
+      facade.replaceWith(f);
+    });
+  }
+
+  var slots = [].slice.call(document.querySelectorAll('.embed-slot'));
+  function mountEmbed(slot) {
+    if (slot.dataset.mounted) return;
+    slot.dataset.mounted = '1';
+    var f = document.createElement('iframe');
+    f.src = slot.getAttribute('data-embed');
+    f.title = slot.getAttribute('data-title');
+    f.setAttribute('loading', 'lazy');
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    f.addEventListener('load', function () {
+      var ph = slot.querySelector('.embed-ph');
+      if (ph) ph.remove();
+    });
+    slot.appendChild(f);
+  }
+  if ('IntersectionObserver' in window && slots.length) {
+    var eo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        mountEmbed(en.target);
+        eo.unobserve(en.target);
+      });
+    }, { rootMargin: '700px 0px' });
+    slots.forEach(function (s) { eo.observe(s); });
+  } else {
+    slots.forEach(mountEmbed);
+  }
+
+  var faqItems = [].slice.call(document.querySelectorAll('#faqList .faq-item'));
+  if (faqItems.length) {
+    var ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqItems.map(function (it) {
+        return {
+          '@type': 'Question',
+          name: it.querySelector('.faq-q').textContent.trim(),
+          acceptedAnswer: { '@type': 'Answer', text: it.querySelector('.faq-a').textContent.trim() }
+        };
+      })
+    });
+    document.head.appendChild(ld);
+  }
+
+  /* ---------- reveal ---------- */
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveal = document.querySelectorAll('[data-reveal]');
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveal.forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+    reveal.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ---------- formulario ---------- */
+  var form = el('bookForm');
+  var result = el('result');
+  var toast = el('toast');
+  var toastTimer;
+
+  function notify(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+
+  function fieldOf(input) { return input.closest('.field'); }
+
+  function mark(input, bad) {
+    var f = fieldOf(input);
+    if (bad) { f.setAttribute('data-error', '1'); input.setAttribute('aria-invalid', 'true'); }
+    else { f.removeAttribute('data-error'); input.removeAttribute('aria-invalid'); }
+    return !bad;
+  }
+
+  var RX_MAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  function isPhone(v) {
+    var digits = v.replace(/[^\d]/g, '');
+    return /^[+\d\s().-]{8,20}$/.test(v) && digits.length >= 8 && digits.length <= 15;
+  }
+  function isUrl(v) {
+    try { var u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; } catch (e) { return false; }
+  }
+
+  var fName = el('fName'), fContact = el('fContact'), fNeed = el('fNeed'), fLink = el('fLink'), fMsg = el('fMsg');
+
+  [[fName, function (v) { return v.trim().length >= 2; }],
+   [fContact, function (v) { v = v.trim(); return isPhone(v) || RX_MAIL.test(v); }],
+   [fNeed, function (v) { return v !== ''; }],
+   [fLink, function (v) { return v.trim() === '' || isUrl(v.trim()); }],
+   [fMsg, function (v) { return v.trim().length >= 12; }]
+  ].forEach(function (pair) {
+    var input = pair[0], test = pair[1];
+    input.addEventListener('blur', function () { if (input.value.trim() !== '' || fieldOf(input).hasAttribute('data-error')) mark(input, !test(input.value)); });
+    input.addEventListener('input', function () { if (fieldOf(input).hasAttribute('data-error')) mark(input, !test(input.value)); });
+    input.addEventListener('change', function () { if (fieldOf(input).hasAttribute('data-error')) mark(input, !test(input.value)); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checks = [
+      mark(fName, fName.value.trim().length < 2),
+      mark(fContact, !(isPhone(fContact.value.trim()) || RX_MAIL.test(fContact.value.trim()))),
+      mark(fNeed, fNeed.value === ''),
+      mark(fLink, fLink.value.trim() !== '' && !isUrl(fLink.value.trim())),
+      mark(fMsg, fMsg.value.trim().length < 12)
+    ];
+    var firstBad = checks.indexOf(false);
+    if (firstBad >= 0) {
+      result.hidden = true;
+      [fName, fContact, fNeed, fLink, fMsg][firstBad].focus();
+      notify('Faltan datos en el formulario');
+      return;
+    }
+
+    var lines = [
+      'Hola, soy ' + fName.value.trim() + '.',
+      'Necesito: ' + fNeed.value,
+      'Contacto: ' + fContact.value.trim()
+    ];
+    if (fLink.value.trim()) lines.push('Tema de referencia: ' + fLink.value.trim());
+    lines.push('', fMsg.value.trim());
+    var text = lines.join('\n');
+
+    el('resultName').textContent = fName.value.trim();
+    el('resultMsg').textContent = text;
+    el('resultWa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    result.hidden = false;
+    result.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    notify('Mensaje armado · revisa abajo');
+  });
+
+  el('resultCopy').addEventListener('click', function () {
+    var text = el('resultMsg').textContent;
+    var done = function () { notify('Copiado al portapapeles'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  el('resultEdit').addEventListener('click', function () {
+    result.hidden = true;
+    fName.focus();
+  });
+
+  /* ---------- año ---------- */
+  el('year').textContent = new Date().getFullYear();
+})();
