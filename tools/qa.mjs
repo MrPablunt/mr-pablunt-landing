@@ -1,7 +1,12 @@
 import { chromium } from 'playwright';
 
 const argv = process.argv.slice(2);
-const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const arg = (k, d) => {
+  const eq = argv.find(a => a.startsWith('--' + k + '='));
+  if (eq) return eq.slice(k.length + 3);
+  const i = argv.indexOf('--' + k);
+  return i >= 0 ? argv[i + 1] : d;
+};
 const URL = arg('url', 'http://127.0.0.1:4173/');
 const checkLinks = argv.includes('--links');
 const WIDTHS = [320, 390, 768, 1024, 1440];
@@ -21,12 +26,12 @@ await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
 out.inicial = { peticiones: reqs, kb: Math.round(bytes / 1024) };
 
 const vitals = await page.evaluate(() => new Promise(res => {
-  let lcp = 0, cls = 0;
-  new PerformanceObserver(l => { for (const e of l.getEntries()) lcp = Math.round(e.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true });
+  let lcp = 0, lcpe = '', cls = 0;
+  new PerformanceObserver(l => { const e = l.getEntries().pop(); if (e) { lcp = Math.round(e.startTime); lcpe = (e.element?.tagName || '') + '.' + (e.element?.className || e.element?.id || ''); } }).observe({ type: 'largest-contentful-paint', buffered: true });
   new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
   setTimeout(() => {
     const n = performance.getEntriesByType('navigation')[0];
-    res({ lcp, cls: +cls.toFixed(3), ttfb: Math.round(n.responseStart), load: Math.round(n.loadEventEnd) });
+    res({ lcp, lcpEl: lcpe.slice(0, 40), cls: +cls.toFixed(3), ttfb: Math.round(n.responseStart), load: Math.round(n.loadEventEnd) });
   }, 2000);
 }));
 out.vitals = vitals;
@@ -132,9 +137,9 @@ if (checkLinks) {
 out.errors = errors;
 const red = Object.values(out.overflow).some(v => v !== 0) || errors.length ||
   out.catalogo.total !== out.catalogo.reabierto || out.recursos.sinDecodificar ||
-  out.jsonld.includes('ERROR PARSE') || out.prohibido.seccionFlujoLocal ||
-  out.recursos.sinAlt || out.recursos.iframesSinTitle ||
-  (out.enlaces && out.enlaces.muertos.length);
+  out.vitals.lcp > 2000 || out.vitals.cls > 0.1 || out.recursos.sinAlt ||
+  out.recursos.iframesSinTitle || out.jsonld.includes('ERROR PARSE') ||
+  out.prohibido.seccionFlujoLocal || (out.enlaces && out.enlaces.muertos.length);
 out.VERDE = !red;
 console.log(JSON.stringify(out, null, 1));
 await b.close();
