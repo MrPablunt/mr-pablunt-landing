@@ -6,7 +6,7 @@ const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '
 const DIST = join(ROOT, 'dist');
 
 const PUBLIC = [
-  'index.html', 'styles.css', 'app.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+  'index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml',
   '9eb94d31cdd165c766a1c5f75e9d3f0a.txt', 'assets', 'fonts'
 ];
 

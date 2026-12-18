@@ -9,8 +9,8 @@ Sitio estático de una sola página: HTML + CSS + JavaScript plano, sin framewor
 ## Estructura
 
 ```
-index.html  styles.css  app.js  favicon.svg  robots.txt  sitemap.xml
-assets/     portadas, hero, og, casetes, iconos (webp + jpg)
+index.html  styles.css  app.js  robots.txt  sitemap.xml
+assets/     portadas, hero, og, casetes, logo oficial, iconos (webp + jpg)
 fonts/      Space Grotesk, Manrope, IBM Plex Mono (self-host, subset latin)
 tools/      build, QA, screenshots, generación de activos
 dist/       salida del build, es lo que se sube (generado, no versionado)
@@ -22,7 +22,8 @@ dist/       salida del build, es lo que se sube (generado, no versionado)
 
 ```bash
 node tools/build.mjs                        # arma dist/ desde la raíz + .vercel/project.json
-python tools/gen_assets.py                  # regenera favicon/apple-touch/yt-poster (Pillow + tools/_src/)
+python tools/gen_logo_icons.py               # regenera favicon-32/apple-touch desde el logo oficial
+python tools/gen_assets.py                  # regenera yt-poster (Pillow + tools/_src/)
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/qa.mjs --url=http://127.0.0.1:4173/ --links    # gate de QA (Playwright)
 vercel deploy dist --prod --yes             # publicar
