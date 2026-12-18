@@ -1,0 +1,136 @@
+/* ============================================================
+   PALETA TBT · fuente única de color para los dos productos
+   Landing Mr. Pablunt (tema oscuro) + TBT Mastering Bot (claro)
+   Regla: el CSS de cada producto consume SOLO los alias (--site-*,
+   --ui-*, --brand-*), nunca un hex suelto. Derivados y parejas
+   medidas: design/PALETA.md. Verificación: python tools/palette_check.py
+   ============================================================ */
+
+/* ---------- 1. neutrals (escala cruda, compartida) ---------- */
+:root{
+  --tbt-n950:#0c0d0f; --tbt-n900:#131518; --tbt-n850:#1a1d21;
+  --tbt-n700:#26292e; --tbt-n600:#3a3f45; --tbt-n500:#5a6067;
+  --tbt-n400:#656b73; --tbt-n300:#8d9298; --tbt-n200:#b9bec4;
+  --tbt-n150:#ced0d4; --tbt-n100:#e4e6eb; --tbt-n090:#e7e9ec;
+  --tbt-n060:#f0f2f5; --tbt-n050:#f7f8fa; --tbt-n000:#ffffff;
+
+/* ---------- 2. marca ---------- */
+  /* crimson: identidad Mr. Pablunt */
+  --tbt-red-300:#ef4a52;  /* texto/logo sobre oscuro (5.34:1) */
+  --tbt-red-500:#c2272d;  /* relleno de marca (fill) */
+  --tbt-red-600:#b81f27;  /* texto sobre claro (6.44:1) + relleno enfocado */
+  --tbt-red-700:#a71f26;  /* hover del relleno */
+  /* amber: Skip a Skill / acento secundario */
+  --tbt-amber-400:#ffb621; /* texto sobre oscuro (11.08:1) y relleno con tinta oscura */
+  --tbt-amber-700:#a34c07; /* texto sobre claro (5.84:1) */
+  --tbt-amber-soft:#fbead2;
+  /* bone: The Blunt Tapes / neutro cálido */
+  --tbt-bone-100:#e7e9ec;
+  --tbt-bone-050:#f4f5f6;  /* --site-on-accent oscuro */
+  /* blue: TBT Mastering Bot (medición, enlaces, info) */
+  --tbt-blue-500:#0064e0;  /* acento vivo del bot; blanco encima 5.39:1 */
+  --tbt-blue-600:#0b5cad;  /* texto sobre claro (6.67:1) */
+  --tbt-blue-700:#0052b8;  /* hover/deep */
+  --tbt-blue-soft:#e3eefc;
+  /* ink */
+  --tbt-ink-900:#12161b;   /* tinta sobre ámbar */
+  --tbt-ink-800:#1c2b33;   /* --site-fg claro */
+
+/* ---------- 3. formas, ritmo, movimiento ---------- */
+  --tbt-r-sm:8px; --tbt-r-md:12px; --tbt-r-lg:14px; --tbt-r-xl:22px; --tbt-r-pill:999px;
+  --tbt-s-1:4px; --tbt-s-2:8px; --tbt-s-3:12px; --tbt-s-4:16px; --tbt-s-5:24px;
+  --tbt-s-6:32px; --tbt-s-7:48px; --tbt-s-8:72px; --tbt-s-9:104px;
+  --tbt-dur-fast:140ms; --tbt-dur:200ms; --tbt-dur-slow:460ms;
+  --tbt-ease:cubic-bezier(.22,.61,.36,1);
+  --tbt-font-sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --tbt-font-display:'Space Grotesk',var(--tbt-font-sans);
+  --tbt-font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',monospace;
+}
+
+/* ============================================================
+   ALIAS POR TEMA  ·  los mismos nombres en los dos productos
+   ========================================================== */
+
+/* ---------- tema oscuro: landing ---------- */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --site-bg:var(--tbt-n950);
+  --site-surface:var(--tbt-n900);
+  --surface-2:var(--tbt-n850);
+  --site-border:var(--tbt-n700);
+  --line-soft:#1f2226;
+  --site-fg:var(--tbt-n090);
+  --site-muted:var(--tbt-n300);
+  --site-accent:var(--tbt-red-300);
+  --site-on-accent:var(--tbt-bone-050);
+  --brand-red:var(--tbt-red-500);
+  --brand-amber:var(--tbt-amber-400);
+  --brand-bone:var(--tbt-bone-100);
+  --brand-info:var(--tbt-blue-500);
+
+  --ui-ok:#46c98b; --ui-warn:var(--tbt-amber-400); --ui-bad:#ff6b73; --ui-info:#7cc4ff;
+  --ui-ok-soft:rgba(70,201,139,.14); --ui-warn-soft:rgba(255,182,33,.14);
+  --ui-bad-soft:rgba(255,107,115,.14); --ui-info-soft:rgba(124,196,255,.14);
+  --ui-ok-line:rgba(70,201,139,.34); --ui-warn-line:rgba(255,182,33,.34);
+  --ui-bad-line:rgba(255,107,115,.34); --ui-info-line:rgba(124,196,255,.34);
+  --ui-focus:var(--tbt-amber-400);
+  --ui-accent-soft:rgba(194,39,45,.12);
+  --ui-accent-line:rgba(194,39,45,.34);
+
+  /* rampa espectral / datos: grave → clara → brillo → pico */
+  --ui-data-1:#3f9c8f; --ui-data-2:var(--tbt-n200);
+  --ui-data-3:var(--tbt-amber-400); --ui-data-4:var(--tbt-red-300);
+  --chart-grid:var(--tbt-n700); --chart-axis:var(--tbt-n300);
+  --chart-track:var(--tbt-n600); --chart-fill:rgba(239,74,82,.16);
+
+  --shadow-1:0 1px 2px rgba(0,0,0,.45);
+  --shadow-2:0 12px 34px -12px rgba(0,0,0,.65);
+  --glow:0 30px 80px -40px rgba(194,39,45,.62);
+}
+
+/* ---------- tema claro: TBT Mastering Bot ---------- */
+[data-theme="light"]{
+  color-scheme:light;
+  --site-bg:var(--tbt-n060);
+  --site-surface:var(--tbt-n000);
+  --surface-2:var(--tbt-n050);
+  --inset:var(--tbt-n060);
+  --site-border:var(--tbt-n150);
+  --line-soft:var(--tbt-n100);
+  --site-fg:var(--tbt-ink-800);
+  --site-muted:var(--tbt-n400);        /* 4.80:1 — reemplaza al --dim #74767a (4.06) */
+  --site-accent:var(--tbt-blue-500);   /* el bot conserva su azul: blanco encima 5.39:1 */
+  --site-on-accent:var(--tbt-n000);
+  --brand-red:var(--tbt-red-500);
+  --brand-amber:var(--tbt-amber-400);
+  --brand-bone:var(--tbt-n090);
+  --brand-info:var(--tbt-blue-500);
+  --brand-text:var(--tbt-red-600);     /* crimson legible en claro */
+  --accent-deep:var(--tbt-blue-700);
+  --accent-soft:var(--tbt-blue-soft);
+  --accent-line:#c9defb;
+
+  --ui-ok:#0f6b3c; --ui-warn:var(--tbt-amber-700); --ui-bad:#c4314b; --ui-info:var(--tbt-blue-600);
+  --ui-ok-soft:#e3f2e9; --ui-warn-soft:var(--tbt-amber-soft);
+  --ui-bad-soft:#fce9ec; --ui-info-soft:var(--tbt-blue-soft);
+  --ui-ok-line:#a7dcc0; --ui-warn-line:#e6c79a; --ui-bad-line:#efc0c9; --ui-info-line:#c9defb;
+  --ui-focus:var(--tbt-amber-700);
+  --ui-accent-soft:var(--tbt-blue-soft);
+  --ui-accent-line:#c9defb;
+
+  --ui-data-1:#1f6f66; --ui-data-2:var(--tbt-n500);
+  --ui-data-3:var(--tbt-amber-700); --ui-data-4:var(--tbt-red-600);
+  --chart-grid:var(--tbt-n100); --chart-axis:var(--tbt-n400);
+  --chart-track:var(--tbt-n150); --chart-fill:rgba(0,100,224,.12);
+
+  --shadow-1:0 1px 2px rgba(28,43,51,.06),0 2px 8px rgba(28,43,51,.05);
+  --shadow-2:0 1px 2px rgba(28,43,51,.05),0 10px 28px rgba(28,43,51,.09);
+  --glow:0 24px 60px -34px rgba(0,100,224,.45);
+}
+
+/* ---------- 4. reglas de emparejamiento ---------- */
+/* --site-accent + --site-bg / --site-surface : enlaces y énfasis de texto.
+   --brand-red (fill) + --site-on-accent      : botones primarios.
+   --brand-amber (fill) + --tbt-ink-900       : botones secundarios "skill".
+   --ui-* sobre su --ui-*-soft: solo dentro de una tarjeta --site-surface
+   (sobre --site-bg el tinte no separa: 1.03:1).                       */

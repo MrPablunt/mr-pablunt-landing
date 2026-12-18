@@ -13,6 +13,7 @@ index.html  styles.css  app.js  robots.txt  sitemap.xml
 assets/     portadas, hero, og, casetes, logo oficial, iconos (webp + jpg)
 fonts/      Space Grotesk, Manrope, IBM Plex Mono (self-host, subset latin)
 tools/      build, QA, screenshots, generación de activos
+design/     paleta compartida (tokens.css, PALETA.md, tablero) — no se publica
 dist/       salida del build, es lo que se sube (generado, no versionado)
 ```
 
@@ -26,6 +27,8 @@ python tools/gen_logo_icons.py               # regenera favicon-32/apple-touch d
 python tools/gen_assets.py                  # regenera yt-poster (Pillow + tools/_src/)
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/qa.mjs --url=http://127.0.0.1:4173/ --links    # gate de QA (Playwright)
+python tools/palette_check.py              # gate de color: 55 parejas WCAG de design/tokens.css
+node tools/shoot_palette.mjs               # rediseña design/palette.png desde design/palette.html
 vercel deploy dist --prod --yes             # publicar
 ```
 
