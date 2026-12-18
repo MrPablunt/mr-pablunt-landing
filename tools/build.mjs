@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
@@ -11,8 +11,11 @@ const PUBLIC = [
 ];
 
 rmSync(DIST, { recursive: true, force: true });
-mkdirSync(join(DIST, '.vercel'), { recursive: true });
-cpSync(join(ROOT, '.vercel', 'project.json'), join(DIST, '.vercel', 'project.json'));
+mkdirSync(DIST, { recursive: true });
+if (existsSync(join(ROOT, '.vercel', 'project.json'))) {
+  mkdirSync(join(DIST, '.vercel'), { recursive: true });
+  cpSync(join(ROOT, '.vercel', 'project.json'), join(DIST, '.vercel', 'project.json'));
+}
 
 const walk = (dir, base = '') =>
   readdirSync(dir, { withFileTypes: true }).flatMap(d =>
