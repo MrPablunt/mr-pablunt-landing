@@ -35,7 +35,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://mr-pablunt.vercel.app/#sitio","url":"https://mr-pablunt.vercel.app/","name":"Mr. Pablunt · The Blunt Tapes","inLanguage":"es-MX","publisher":{"@id":"https://mr-pablunt.vercel.app/#artista"}},
-{"@type":"SoftwareApplication","@id":"https://mr-pablunt.vercel.app/#app","name":"TBT Mastering Bot","url":"https://tbt-mastering-bot.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Navegador web","description":"Master automático de rap: carga tus pistas, elige el carácter y descarga el master medido. Todo se procesa en tu equipo.","provider":{"@id":"https://mr-pablunt.vercel.app/#sello"},"codeRepository":"https://github.com/MrPablunt/equilibrio-frecuencial","featureList":["Presets Grave, Clara y Brillo","Entrada WAV, AIFF, FLAC, MP3 u OGG","Salida WAV de 24 o 16 bits","Informe JSON con LUFS, dBTP y rango","Comparación A/B con nivel igualado","Procesamiento local en el equipo del usuario"]},
+{"@type":"SoftwareApplication","@id":"https://mr-pablunt.vercel.app/#app","name":"TBT Mastering Bot","url":"https://tbt-mastering-bot.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Navegador web","description":"Master automático de rap: carga tus pistas, pulsa MASTER y descarga el master medido. Todo se procesa en tu equipo.","provider":{"@id":"https://mr-pablunt.vercel.app/#sello"},"codeRepository":"https://github.com/MrPablunt/equilibrio-frecuencial","featureList":["Un solo plano MASTER, sin presets","Entrada WAV, AIFF, FLAC, MP3 u OGG","Salida WAV de 24 o 16 bits","Informe JSON con LUFS, dBTP y rango","Comparación A/B con nivel igualado","Procesamiento local en el equipo del usuario"]},
 {"@type":"MusicGroup","@id":"https://mr-pablunt.vercel.app/#artista","name":"Mr. Pablunt","alternateName":"Skip a Skill","url":"https://mr-pablunt.vercel.app/","image":"https://mr-pablunt.vercel.app/assets/og.jpg","description":"Hip-hop underground desde Cuernavaca. Mr. Pablunt escribe y rapea, Skip a Skill produce, The Blunt Tapes reúne las grabaciones raw.","genre":["Hip hop","Rap"],"foundingDate":"2018","address":{"@type":"PostalAddress","addressLocality":"Cuernavaca","addressRegion":"Morelos","addressCountry":"MX"},"areaServed":{"@type":"Place","name":"Cuernavaca, Morelos, México"},"label":{"@id":"https://mr-pablunt.vercel.app/#sello"},"sameAs":["https://open.spotify.com/artist/1AnvsmpaKBoCUQrAKSODlq","https://music.apple.com/mx/artist/mr-pablunt/1539518402","https://www.youtube.com/@mr.pablunt","https://www.youtube.com/playlist?list=PLKo3KKWFi6C5QtCEWzJcklJWSxyr9BDcz","https://www.instagram.com/mrpablunt","https://twitter.com/mrpablunt","https://www.facebook.com/mr.pablunt","https://slaps.com/mrpablunt","https://www.soundon.global/artist/bio/mrpablunt"],"album":[{"@type":"MusicAlbum","name":"Ultimadamente","datePublished":"2020-11-27","byArtist":{"@id":"https://mr-pablunt.vercel.app/#artista"},"url":"https://music.apple.com/mx/album/ultimadamente-single/1539519258"},
 {"@type":"MusicAlbum","name":"Reflexiones De Humo","datePublished":"2021-03-19","byArtist":{"@id":"https://mr-pablunt.vercel.app/#artista"},"url":"https://music.apple.com/mx/album/reflexiones-de-humo-single/1556430300"},
 {"@type":"MusicAlbum","name":"By the Pool (feat. Mr. Pablunt)","datePublished":"2021-05-31","byArtist":{"@id":"https://mr-pablunt.vercel.app/#artista"},"url":"https://music.apple.com/mx/album/by-the-pool-feat-mr-pablunt-single/1568175369"},
@@ -274,19 +274,19 @@
     <div class="sec-head" data-reveal>
       <p class="eyebrow">TBT Mástering</p>
       <h2>Master automático de rap, corriendo en tu equipo.</h2>
-      <p class="sec-desc">TBT Mastering Bot carga tus pistas, aplica el carácter que eliges y te entrega el master medido. La canción completa nunca sale de tu máquina.</p>
+      <p class="sec-desc">TBT Mastering Bot carga tus pistas, aplica su plano de equilibrio y te entrega el master medido. La canción completa nunca sale de tu máquina.</p>
     </div>
     <div class="app-grid">
       <div class="app-steps" data-reveal>
         <ol>
           <li><span class="as-n">01</span><div><b>Cargar audio</b><p>WAV, AIFF, FLAC, MP3 u OGG. Una pista o un lote entero en la misma pasada.</p></div></li>
-          <li><span class="as-n">02</span><div><b>Elegir carácter</b><p>Los tres presets reservan el golpe del kick frente al bajo y buscan el nivel estable sin clipping.</p></div></li>
+          <li><span class="as-n">02</span><div><b>Pulsa MASTER</b><p>Un solo botón: la app corrige el balance contra la curva del género, reserva el golpe del kick frente al bajo y busca el nivel estable sin clipping.</p></div></li>
           <li><span class="as-n">03</span><div><b>Revisar master</b><p>A/B contra el original sin compensar; activa «Igualar nivel» para comparar solo el color.</p></div></li>
         </ol>
         <div class="app-modes">
-          <span class="am"><b>Grave</b>808 profundo y graves con peso · cuerpo abajo</span>
-          <span class="am"><b>Clara</b>Voz y caja al frente, graves definidos · medios al frente</span>
-          <span class="am"><b>Brillo</b>Aire y presencia, arriba abierto · aire arriba</span>
+          <span class="am"><b>MASTER</b>Un solo plano: equilibrio por tercios contra la curva del género · graves dominantes</span>
+          <span class="am"><b>Kick</b>En cada golpe el sub se aparta y el kick conserva su hueco · sin enmascaramiento</span>
+          <span class="am"><b>Nivel</b>LUFS medido con techo de true peak: fuerte y sin clipping · estable</span>
         </div>
       </div>
       <figure class="app-panel" data-reveal>
@@ -457,7 +457,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" id="q3" aria-controls="a3">¿Masterizas canciones?<span class="faq-icon" aria-hidden="true"></span></button>
-        <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><p>Sí: el masterizador automático está en la app web <a href="https://tbt-mastering-bot.vercel.app/" target="_blank" rel="noopener">TBT Mastering Bot</a> y en el bot de Telegram <a href="https://t.me/SongMasteringBot" target="_blank" rel="noopener">@SongMasteringBot</a>. Cargas la pista, eliges el carácter (Grave, Clara o Brillo) y bajas el master medido en WAV con su informe. El audio se procesa en tu equipo; mantener la app viva se sostiene con PayPal o Telegram Stars cuando te sirve.</p></div></div>
+        <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><p>Sí: el masterizador automático está en la app web <a href="https://tbt-mastering-bot.vercel.app/" target="_blank" rel="noopener">TBT Mastering Bot</a> y en el bot de Telegram <a href="https://t.me/SongMasteringBot" target="_blank" rel="noopener">@SongMasteringBot</a>. Cargas la pista, pulsas MASTER y bajas el master medido en WAV con su informe. El audio se procesa en tu equipo; mantener la app viva se sostiene con PayPal o Telegram Stars cuando te sirve.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" id="q4" aria-controls="a4">¿De dónde eres y desde cuándo?<span class="faq-icon" aria-hidden="true"></span></button>

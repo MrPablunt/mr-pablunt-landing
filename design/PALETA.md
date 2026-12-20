@@ -68,7 +68,7 @@ dos temas; en claro el color es más denso porque compite con blanco.
 | bad | `#ff6b73` | `#c4314b` | recorte, error, LUFS fuera de objetivo |
 | info | `#7cc4ff` | `#0b5cad` | enlace, referencia medida, dato neutro |
 
-## 4. Rampa espectral (gráficas, medidores, presets)
+## 4. Rampa espectral (gráficas, medidores, plano del bot)
 
 Cuatro pasos ordenados por energía, del grave al pico. Es la misma rampa en catálogo,
 en el campo espectral de la landing y en las curvas del bot.
