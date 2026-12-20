@@ -89,8 +89,10 @@ línea distinto, no solo color.
 
 ## 5. Reglas de uso
 
-1. Un color de marca por superficie: crimson manda en la landing; el bot conserva su azul
-   como acento de acción y usa crimson solo para la identidad (logo, sello TBT).
+1. Un color de marca por superficie: crimson manda en la landing; en el bot el azul sigue
+   siendo el acento de acción, pero **el botón MASTER** —la acción única del flujo— se pinta
+   de identidad: relleno `#c2272d` con `#f4f5f6` encima (5,31:1) y hover `#a71f26`. Es el
+   único crimson de la capa de acción del bot, y por eso se ve como «el» control.
 2. El crimson de relleno (`#c2272d`) **nunca** es texto en claro; ahí existe `#b81f27`.
 3. Ámbar como relleno siempre con tinta `#12161b`, nunca con blanco (1.76:1).
 4. Los tintes `-soft` van solo dentro de una tarjeta `--site-surface`: sobre la base clara
