@@ -2,9 +2,7 @@
   'use strict';
 
   var WA_NUMBER = '527771796162';
-  var DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1GUUaAfNPbmpbaYxJdOOGMpvOzhZLe9yd';
 
-  var DOWNLOADS = [];
 
   /* Año = fecha de publicación en Apple Music (API oficial, país MX) cuando el
      tema está distribuido; los de 2026 son de YouTube y aún no suben a DSP. */
@@ -96,7 +94,7 @@
   TRACKS.forEach(function (x) { byType[x.type] = (byType[x.type] || 0) + 1; });
   var withGuest = (byType.collab || 0) + (byType.cypher || 0);
   var share = Math.round((withGuest / TRACKS.length) * 100);
-  el('catalogTotal').textContent = withGuest + ' / ' + TRACKS.length + ' temas';
+  el('catalogTotal').textContent = withGuest + ' de ' + TRACKS.length;
   el('catalogLegend').innerHTML = Object.keys(TYPE_LABEL)
     .filter(function (k) { return byType[k]; })
     .sort(function (a, b) { return byType[b] - byType[a]; })
@@ -135,26 +133,6 @@
   var years = TRACKS.map(function (x) { return x.y; });
   var meta = el('tapeMeta');
   if (meta) meta.textContent = TRACKS.length + ' temas catalogados · ' + Math.min.apply(null, years) + ' → ' + Math.max.apply(null, years);
-
-  /* ---------- descargas ---------- */
-  var dl = el('dlList');
-  if (!DOWNLOADS.length) {
-    dl.innerHTML = '<div class="dl-empty">' +
-      '<div class="dl-art"><picture>' +
-      '<source srcset="assets/cassette-sq.webp" type="image/webp"/>' +
-      '<img src="assets/cassette-sq.jpg" alt="Casete transparente sobre concreto oscuro" loading="lazy" width="640" height="640"/>' +
-      '</picture><span class="dl-badge">próximamente</span></div>' +
-      '<div class="dl-copy"><b>Próximamente</b>' +
-      '<p>Aquí se publican los packs de beats de <em>Skip a Skill</em>, las sesiones crudas de <em>The Blunt Tapes</em> y los temas que salen del archivo. Sin registro y gratis cuando estén listos.</p>' +
-      '<a class="btn btn-ghost btn-sm" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hola, quiero el material de descargas cuando esté listo.') + '">Avísame cuando suban algo</a></div></div>';
-  } else {
-    dl.innerHTML = DOWNLOADS.map(function (d) {
-      var href = d.id ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(d.id) : (d.url || DRIVE_FOLDER);
-      return '<div class="dl-item"><span class="dl-kind">' + esc((d.type || 'Archivo').slice(0, 5)) + '</span>' +
-        '<div><h4>' + esc(d.title) + '</h4><p>' + esc(d.type || 'Archivo') + (d.size ? ' · ' + esc(d.size) : '') + '</p></div>' +
-        '<a class="btn btn-ghost btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">Descargar</a></div>';
-    }).join('');
-  }
 
   /* ---------- nav ---------- */
   var nav = el('nav');
