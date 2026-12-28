@@ -609,3 +609,10 @@ footer{border-top:1px solid var(--site-border);padding:calc(52px * var(--site-sp
 .merch-sizes span{border:1px solid currentColor;border-radius:999px;padding:8px 16px;font-weight:800}
 .merch-note{opacity:.72;font-size:14px;margin:14px 0 0}
 @media(max-width:760px){.merch-card{grid-template-columns:1fr}.merch-art{min-height:340px}}
+.merch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.merch-grid .merch-card{grid-template-columns:1fr;gap:20px;padding:18px;align-items:start}
+.merch-photo{width:100%;height:auto;border-radius:18px;display:block}
+.merch-grid .merch-info h3{font-size:30px}
+.merch-grid .merch-price{font-size:42px;margin:18px 0 12px}
+.merch-sizes a{border:1px solid currentColor;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;color:inherit}
+@media(max-width:900px){.merch-grid{grid-template-columns:1fr}}
