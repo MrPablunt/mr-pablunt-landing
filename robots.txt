@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mr-pablunt.vercel.app/sitemap.xml
+Sitemap: https://mrpablunt.com/sitemap.xml
