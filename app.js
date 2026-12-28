@@ -20,7 +20,7 @@
     { t: 'Nitche', c: 'Mr. Pablunt', type: 'single', y: 2025 },
     { t: 'Hip Hop vida', c: 'Mr. Pablunt × Jake Uno × Brillante Febo', type: 'collab', y: 2025 },
     { t: 'Mooving on', c: 'Mr. Pablunt feat. Jake Uno', type: 'collab', y: 2025 },
-    { t: 'Autenticos', c: 'Beth Beth × El Yang × M6', type: 'collab', y: 2025 },
+    { t: 'Autenticos', c: 'Mr. Pablunt × Beth Beth × El Yang × M6', type: 'collab', y: 2025 },
     { t: 'Un par clonado', c: 'Mr. Pablunt', type: 'single', y: 2025 },
     { t: 'Vintage', c: 'Mr. Pablunt', type: 'single', y: 2025 },
     { t: 'Fuck Hatters', c: 'ft. Azerdho', type: 'collab', y: 2025 },
