@@ -399,3 +399,15 @@
   /* ---------- año ---------- */
   el('year').textContent = new Date().getFullYear();
 })();
+document.querySelectorAll('.merch-card').forEach(card=>{
+ const chips=card.querySelectorAll('.merch-chip');
+ chips.forEach(chip=>chip.addEventListener('click',()=>{
+  chips.forEach(c=>{c.classList.remove('is-selected');c.setAttribute('aria-pressed','false')});
+  chip.classList.add('is-selected');chip.setAttribute('aria-pressed','true');
+  const size=chip.dataset.size;
+  card.querySelectorAll('.merch-alt-wa,.merch-alt-card').forEach(a=>{
+   const span=a.querySelector('span'); if(span) span.textContent=size;
+   try{const u=new URL(a.href);let t=u.searchParams.get('text')||'';t=t.replace(/talla (S|M|L|XL|2XL)/,'talla '+size);u.searchParams.set('text',t);a.href=u.toString()}catch(e){}
+  });
+ }));
+});
