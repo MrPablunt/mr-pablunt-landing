@@ -2,6 +2,8 @@
   'use strict';
 
   var WA_NUMBER = '527771796162';
+  var PAGE = 10;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
   /* Año = fecha de publicación en Apple Music (API oficial, país MX) cuando el
@@ -64,20 +66,39 @@
   /* ---------- catálogo ---------- */
   var list = el('trackList');
   var countEl = el('trackCount');
+  var moreBtn = el('moreTracks');
+  var statusEl = el('trackStatus');
+  var filter = 'all';
+  var expanded = false;
 
-  function renderTracks(filter) {
-    var shown = 0;
-    list.innerHTML = TRACKS.map(function (x, i) {
-      var on = filter === 'all' || x.type === filter;
-      if (on) shown++;
-      return '<div class="track"' + (on ? '' : ' hidden') + '>' +
-        '<span class="track-n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<div><h4 class="track-t">' + esc(x.t) + '</h4>' +
-        '<p class="track-c">' + esc(x.c) + ' · ' + x.y + '</p></div>' +
+  function filtered(filterBy) {
+    return TRACKS.filter(function (x) { return filterBy === 'all' || x.type === filterBy; });
+  }
+
+  function renderTracks() {
+    var items = filtered(filter);
+    var visible = expanded ? items.length : Math.min(PAGE, items.length);
+    list.innerHTML = items.map(function (x, i) {
+      var href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(x.t + ' Mr Pablunt');
+      return '<li' + (i < visible ? '' : ' hidden') + '>' +
+        '<a class="track" href="' + href + '" target="_blank" rel="noopener" data-evento="track" data-origen="' + x.type + '">' +
+        '<span class="track-play" aria-hidden="true"></span>' +
+        '<span class="track-main"><span class="track-t">' + esc(x.t) + '</span>' +
+        '<span class="track-c">' + esc(x.c) + ' · ' + x.y + '</span></span>' +
         '<span class="kind" data-kind="' + x.type + '">' + TYPE_LABEL[x.type] + '</span>' +
-        '</div>';
+        '<span class="sr-only"> Buscar en YouTube</span>' +
+        '</a></li>';
     }).join('');
-    countEl.textContent = shown + (filter === 'all' ? ' tracks' : ' de ' + TRACKS.length);
+    countEl.textContent = filter === 'all' ? items.length + ' temas' : items.length + ' de ' + TRACKS.length;
+    var rest = items.length - visible;
+    if (rest > 0) {
+      moreBtn.hidden = false;
+      moreBtn.textContent = 'Ver ' + rest + (rest === 1 ? ' tema más' : ' temas más');
+    } else {
+      moreBtn.hidden = true;
+    }
+    statusEl.textContent = 'Mostrando ' + visible + ' de ' + items.length + ' temas' +
+      (filter === 'all' ? '' : ' (' + TYPE_LABEL[filter] + ')');
   }
 
   el('filters').addEventListener('click', function (e) {
@@ -85,9 +106,17 @@
     if (!btn) return;
     this.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     btn.setAttribute('aria-pressed', 'true');
-    renderTracks(btn.dataset.filter);
+    filter = btn.dataset.filter;
+    expanded = false;
+    renderTracks();
   });
-  renderTracks('all');
+
+  moreBtn.addEventListener('click', function () {
+    expanded = true;
+    renderTracks();
+  });
+
+  renderTracks();
 
   /* ---------- reparto del catálogo ---------- */
   var byType = {};
@@ -152,11 +181,13 @@
     if (!e.target.closest('a')) return;
     links.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && links.classList.contains('open')) {
       links.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
       burger.focus();
     }
   });
@@ -172,7 +203,12 @@
       Object.keys(ratio).forEach(function (id) {
         if (ratio[id] > bestRatio) { bestRatio = ratio[id]; best = id; }
       });
-      Object.keys(navMap).forEach(function (id) { navMap[id].classList.toggle('is-active', id === best); });
+      Object.keys(navMap).forEach(function (id) {
+        var on = id === best;
+        navMap[id].classList.toggle('is-active', on);
+        if (on) navMap[id].setAttribute('aria-current', 'location');
+        else navMap[id].removeAttribute('aria-current');
+      });
     }, { rootMargin: '-96px 0px -45% 0px', threshold: [0, 0.2, 0.5, 0.8, 1] });
     watched.forEach(function (sec) { spy.observe(sec); });
   }
@@ -202,33 +238,6 @@
     });
   }
 
-  var slots = [].slice.call(document.querySelectorAll('.embed-slot'));
-  function mountEmbed(slot) {
-    if (slot.dataset.mounted) return;
-    slot.dataset.mounted = '1';
-    var f = document.createElement('iframe');
-    f.src = slot.getAttribute('data-embed');
-    f.title = slot.getAttribute('data-title');
-    f.setAttribute('loading', 'lazy');
-    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    f.addEventListener('load', function () {
-      var ph = slot.querySelector('.embed-ph');
-      if (ph) ph.remove();
-    });
-    slot.appendChild(f);
-  }
-  if ('IntersectionObserver' in window && slots.length) {
-    var eo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        mountEmbed(en.target);
-        eo.unobserve(en.target);
-      });
-    }, { rootMargin: '700px 0px' });
-    slots.forEach(function (s) { eo.observe(s); });
-  } else {
-    slots.forEach(mountEmbed);
-  }
 
   var faqItems = [].slice.call(document.querySelectorAll('#faqList .faq-item'));
   if (faqItems.length) {
@@ -248,7 +257,6 @@
   }
 
   /* ---------- reveal ---------- */
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reveal = document.querySelectorAll('[data-reveal]');
   if (reduced || !('IntersectionObserver' in window)) {
     reveal.forEach(function (n) { n.classList.add('in'); });
@@ -264,6 +272,26 @@
   }
 
   /* ---------- formulario ---------- */
+  var needSel = el('fNeed');
+  function preselect(need) {
+    for (var i = 0; i < needSel.options.length; i++) {
+      if (needSel.options[i].text === need || needSel.options[i].value === need) {
+        needSel.selectedIndex = i;
+        break;
+      }
+    }
+    var field = needSel.closest('.field');
+    if (field) field.removeAttribute('data-error');
+    needSel.removeAttribute('aria-invalid');
+    el('contacto').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('[data-need]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      if (btn.tagName === 'A') e.preventDefault();
+      preselect(btn.getAttribute('data-need'));
+    });
+  });
+
   var form = el('bookForm');
   var result = el('result');
   var toast = el('toast');
@@ -339,6 +367,7 @@
     el('resultWa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
     result.hidden = false;
     result.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    document.dispatchEvent(new CustomEvent('flujo:form'));
     notify('Mensaje armado · revisa abajo');
   });
 
