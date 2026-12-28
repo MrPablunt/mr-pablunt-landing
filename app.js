@@ -15,7 +15,7 @@
     { t: 'Perdidos en el under', c: 'Jake Uno × Mr pablunt', type: 'collab', y: 2026 },
     { t: 'Sin cabos sueltos', c: 'Jake Uno × Mr pablunt', type: 'collab', y: 2026 },
     { t: 'Atraco', c: 'Jake Uno × Mr pablunt', type: 'collab', y: 2026 },
-    { t: 'Terco', c: 'Prod. La Funa Rec.', type: 'single', y: 2026 },
+    { t: 'Terco', c: 'Beat: Skip a Skill · Prod. Mr. Pablunt', type: 'single', y: 2026 },
     { t: 'Mixtape Volumen 1 The Blunt Tapes', c: '5 cyphers', type: 'album', y: 2026 },
     { t: 'Nitche', c: 'Mr. Pablunt', type: 'single', y: 2025 },
     { t: 'Hip Hop vida', c: 'Mr. Pablunt × Jake Uno × Brillante Febo', type: 'collab', y: 2025 },
@@ -48,7 +48,7 @@
     { t: 'Muévelo', c: 'Angelo TM feat. Mr. Pablunt & Kontre', type: 'collab', y: 2023 },
     { t: 'La Santa Madrina Pt. 1', c: 'Mr. Pablunt', type: 'single', y: 2023 },
     { t: 'From the Hutch #1', c: 'Mr. Pablunt × Foncé Tenebro × TOREK KARMA', type: 'collab', y: 2022 },
-    { t: 'El regaño', c: 'Sin Rumbo Fijo', type: 'album', y: 2021 },
+    { t: 'El regaño', c: 'Sin Rumbo Fijo', type: 'single', y: 2021 },
     { t: 'By the Pool', c: 'Burning House feat. Mr. Pablunt', type: 'collab', y: 2021 },
     { t: 'Reflexiones de humo', c: 'Prod. Mr. Pablunt', type: 'single', y: 2021 },
     { t: 'Ultimadamente', c: 'Primer single', type: 'single', y: 2020 }
