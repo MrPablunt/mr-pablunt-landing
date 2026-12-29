@@ -475,6 +475,8 @@ footer{border-top:1px solid var(--site-border);padding:calc(52px * var(--site-sp
 .foot-col h5{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--site-muted);font-weight:500}
 .foot-col a{display:block;padding:4px 0;font-size:14px;color:var(--site-fg);transition:color var(--dur) var(--ease)}
 .foot-col a:hover{color:var(--site-accent)}
+.foot-visitas{display:flex;align-items:center;gap:12px;margin-top:calc(30px * var(--site-space,1));font-size:12.8px;letter-spacing:.14em;text-transform:uppercase;color:var(--site-muted)}
+.foot-visitas img{height:20px;width:auto}
 .foot-bottom{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:calc(38px * var(--site-space,1));padding-top:22px;border-top:1px solid var(--site-border);font-size:12.8px;color:var(--site-muted)}
 .foot-bottom .mono{font-size:11px}
 .foot-word{margin:calc(40px * var(--site-space,1)) 0 calc(6px * var(--site-space,1));font-family:var(--display);font-weight:700;font-size:clamp(44px,15.5vw,168px);line-height:.82;letter-spacing:-.055em;text-align:center;color:transparent;-webkit-text-stroke:1px #33373d;user-select:none;overflow:hidden}
