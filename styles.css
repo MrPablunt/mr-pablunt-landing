@@ -608,6 +608,8 @@ footer{border-top:1px solid var(--site-border);padding:calc(52px * var(--site-sp
 .merch-sizes{display:flex;gap:10px;margin:0 0 26px}
 .merch-sizes span{border:1px solid currentColor;border-radius:999px;padding:8px 16px;font-weight:800}
 .merch-note{opacity:.72;font-size:14px;margin:14px 0 0}
+.merch-fundadoras{border:1px solid #ffb02e;border-radius:14px;padding:14px 18px;font-size:16px;margin:18px 0 0;background:rgba(255,176,46,.08)}
+.merch-fundadoras strong{color:#ffb02e}
 @media(max-width:760px){.merch-card{grid-template-columns:1fr}.merch-art{min-height:340px}}
 .merch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .merch-grid .merch-card{grid-template-columns:1fr;gap:20px;padding:18px;align-items:start}
