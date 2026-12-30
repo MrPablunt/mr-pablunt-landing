@@ -715,3 +715,6 @@ footer{border-top:1px solid var(--site-border);padding:calc(52px * var(--site-sp
 .merch-price{color:#e8c832}
 @media(max-width:760px){.hero{min-height:auto;padding-top:28px}.hero-title{font-size:clamp(46px,15vw,72px)}.hero-visual{transform:none;box-shadow:10px 10px 0 #e8c832}.drop-strip{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.drop-track{animation:none}}
+
+/* Sudadera oversize: fotos completas sin recorte */
+.osv-photo{aspect-ratio:auto;object-fit:contain}
